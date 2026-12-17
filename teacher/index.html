@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Teacher Dashboard · Science Term 1 Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0f6b6b;--teal-d:#0b4f4f;--teal-l:#e2f2f0;--green:#2e9e5b;--green-l:#e3f5ea;--amber:#f2a93b;--amber-l:#fff3df;--red:#d64545;--red-l:#fde8e8;--ink:#15282a;--mute:#5d7073;--line:#d9e6e4;--bg:#f3f7f6;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lexend,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+h1,h2,h3{font-family:Poppins,sans-serif;margin:0}
+button,input,select{font:inherit}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;min-height:42px}
+.btn:hover{background:var(--teal-d)}
+.btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.btn.red{background:#fff;color:var(--red);border:2px solid var(--red)}
+.hide{display:none!important}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--teal)}
+.lcard{background:#fff;border-radius:24px;padding:34px 30px;width:min(400px,100%);box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.lcard h1{font-size:24px}.lcard p{color:var(--mute);margin:6px 0 20px}
+.lcard label{display:block;font-weight:600;margin:14px 0 6px}
+.lcard input[type=text],.lcard input[type=password]{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.lcard input:focus{outline:none;border-color:var(--teal)}
+.lcard .row{display:flex;align-items:center;gap:8px;margin:14px 0 18px;color:var(--mute)}
+.lcard .btn{width:100%}
+.err{color:var(--red);font-weight:600;min-height:22px;margin-top:10px}
+/* app */
+header{background:var(--teal);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font-size:19px;margin-right:auto}
+.seg{display:flex;background:rgba(255,255,255,.15);border-radius:12px;padding:4px}
+.seg button{background:none;border:0;color:#fff;padding:8px 16px;border-radius:9px;font-weight:600;cursor:pointer}
+.seg button.on{background:#fff;color:var(--teal)}
+header .btn.ghost{border-color:#fff;color:#fff;background:transparent;min-height:38px;padding:8px 14px}
+main{max-width:1300px;margin:0 auto;padding:22px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.chips{display:flex;gap:6px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer;color:var(--mute)}
+.chip.on{border-color:var(--teal);background:var(--teal-l);color:var(--teal-d)}
+#q{flex:1;min-width:200px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:#fff}
+.upd{color:var(--mute);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.kpi b{display:block;font-family:Poppins;font-size:28px;color:var(--teal-d)}
+.kpi span{color:var(--mute);font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:20px}
+.card h2{font-size:18px;margin-bottom:12px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:980px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);text-align:left;padding:10px 8px;border-bottom:2px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+th.s::after{content:" ▾"}th.s.up::after{content:" ▴"}
+td{padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--teal-l)}
+td.nm{font-weight:600;white-space:normal;min-width:180px}
+.code{font-family:ui-monospace,monospace;color:var(--mute);letter-spacing:1px}
+.pb{display:flex;align-items:center;gap:8px}
+.pb i{display:block;width:80px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.pb i s{display:block;height:100%;background:var(--green);text-decoration:none}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.t-on{background:var(--green-l);color:var(--green)}.t-mid{background:var(--amber-l);color:#9a6512}.t-off{background:var(--red-l);color:var(--red)}
+.lbars{display:grid;grid-template-columns:minmax(180px,280px) 1fr 52px;gap:8px 12px;align-items:center}
+.lbars .t{font-size:14px}.lbars .v{font-weight:600;text-align:right}
+.lbars .tr{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.lbars .tr s{display:block;height:100%;background:var(--teal);text-decoration:none}
+.miss{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.miss div{background:var(--bg);border-radius:12px;padding:10px 14px}
+.miss h3{font-size:15px;margin-bottom:6px}.miss li{color:var(--mute);margin:2px 0}
+.empty{color:var(--mute);padding:20px;text-align:center}
+/* detail */
+dialog{border:0;border-radius:22px;padding:0;width:min(760px,96vw);max-height:92vh}
+dialog::backdrop{background:rgba(10,40,40,.45)}
+.dh{background:var(--teal);color:#fff;padding:18px 22px;display:flex;align-items:center;gap:12px}
+.dh h2{font-size:20px;margin-right:auto}
+.dh button{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:10px;padding:6px 12px;cursor:pointer;font-weight:600}
+.db{padding:20px 22px;overflow:auto;max-height:calc(92vh - 70px)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px}
+.facts div{background:var(--bg);border-radius:12px;padding:10px 12px}.facts b{display:block;font-family:Poppins;font-size:18px}.facts span{font-size:12px;color:var(--mute)}
+.mg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 18px}
+.mg div{border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:13px}
+.mg div b{display:block;font-size:17px;font-family:Poppins}.mg div.no{color:var(--mute);border-style:dashed}
+.db h3{font-size:16px;margin:4px 0 8px}
+@media (max-width:640px){main{padding:14px}.mg{grid-template-columns:repeat(2,1fr)}header{padding:12px 14px}}
+</style>
+</head>
+<body>
+<section id="login">
+  <form class="lcard" id="lform" autocomplete="on">
+    <h1>Teacher Dashboard</h1>
+    <p>Science Term 1 Revision · Grade 7 and Grade 8</p>
+    <label for="u">Username</label><input type="text" id="u" name="username" autocomplete="username" required>
+    <label for="p">Password</label><input type="password" id="p" name="password" autocomplete="current-password" required>
+    <div class="row"><input type="checkbox" id="rem" checked><label for="rem" style="margin:0;font-weight:400">Keep me signed in on this device (30 days)</label></div>
+    <button class="btn" type="submit" id="lbtn">Sign in</button>
+    <div class="err" id="lerr"></div>
+  </form>
+</section>
+
+<section id="app" class="hide">
+  <header>
+    <h1>Teacher Dashboard</h1>
+    <div class="seg" id="gseg"><button data-g="7">Grade 7</button><button data-g="8">Grade 8</button></div>
+    <button class="btn ghost" id="refresh">Refresh</button>
+    <button class="btn ghost" id="logout">Sign out</button>
+  </header>
+  <main>
+    <div class="bar">
+      <div class="chips" id="cchips"></div>
+      <input id="q" type="search" placeholder="Search a student name or save code">
+      <button class="btn ghost" id="csv">Download CSV</button>
+      <span class="upd" id="upd"></span>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card"><h2>Students</h2><div class="tw"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div></div>
+    <div class="card"><h2>Class mastery by lesson</h2><div class="lbars" id="lbars"></div></div>
+    <div class="card"><h2>Not joined yet</h2><p class="upd" style="margin:-6px 0 12px">Students on your class list with no matching name on the website. A student who typed his name differently may appear here by mistake.</p><div class="miss" id="miss"></div></div>
+  </main>
+</section>
+
+<dialog id="dlg"><div class="dh"><h2 id="dname"></h2><button id="dclose">Close</button></div><div class="db" id="dbody"></div></dialog>
+
+<script>
+const LESSONS = {"7": [{"t": "Atoms and Molecules", "n": 38, "ch": "Chemistry of Life"}, {"t": "Chemical Reactions", "n": 32, "ch": "Chemistry of Life"}, {"t": "Photosynthesis and Cellular Respiration", "n": 33, "ch": "Chemistry of Life"}, {"t": "Ecosystem Resources", "n": 33, "ch": "Energy and Matter in Ecosystems"}, {"t": "Energy Flow in Ecosystems", "n": 36, "ch": "Energy and Matter in Ecosystems"}, {"t": "Matter Cycles in Ecosystems", "n": 22, "ch": "Energy and Matter in Ecosystems"}, {"t": "Changes in Ecosystems", "n": 46, "ch": "Ecosystems"}, {"t": "Biodiversity in Ecosystems", "n": 32, "ch": "Ecosystems"}, {"t": "Maintaining Ecosystem Services", "n": 37, "ch": "Ecosystems"}, {"t": "Engineering Practices", "n": 34, "ch": "Physical Science and Engineering"}, {"t": "Properties of Matter", "n": 32, "ch": "Matter"}, {"t": "States of Matter", "n": 31, "ch": "Matter"}, {"t": "Modeling Matter", "n": 31, "ch": "Matter"}, {"t": "Chemical Properties", "n": 31, "ch": "Chemical Changes"}], "8": [{"t": "Scientific Practices", "n": 26, "ch": "The Nature of Science"}, {"t": "Genetic Material", "n": 29, "ch": "Genes and Mutations"}, {"t": "Protein Synthesis", "n": 29, "ch": "Genes and Mutations"}, {"t": "Gene Mutations", "n": 28, "ch": "Genes and Mutations"}, {"t": "Genetic Variation and Survival", "n": 28, "ch": "Evolution in Species"}, {"t": "Influence of Natural Selection", "n": 29, "ch": "Evolution in Species"}, {"t": "Human Influence on Genetic Variation", "n": 31, "ch": "Evolution in Species"}, {"t": "Anatomical and Developmental Evidence", "n": 33, "ch": "Evidence of Evolution"}, {"t": "Position and Displacement", "n": 30, "ch": "Motion"}, {"t": "Velocity and Acceleration", "n": 29, "ch": "Motion"}, {"t": "Energy and Motion", "n": 25, "ch": "Motion"}, {"t": "Exploring Forces", "n": 34, "ch": "Forces"}, {"t": "Newton's Second Law", "n": 25, "ch": "Forces"}]};
+const SB_URL = 'https://vgfkabxkvdypjeahycid.supabase.co/rest/v1/rpc/', SB_KEY = 'sb_publishable_1GYP0JZ6_oVY9Yw37zGb3Q_aVn0tRas';
+const rpc = (fn, args) => fetch(SB_URL + fn, { method: 'POST', cache: 'no-store', headers: { apikey: SB_KEY, 'content-type': 'application/json' }, body: JSON.stringify(args) }).then(async r => { if (!r.ok) throw r.status; return r.json(); });
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get: k => { try { return localStorage.getItem(k) || sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v, keep) => { try { (keep ? localStorage : sessionStorage).setItem(k, v); } catch (e) {} }, del: k => { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) {} } };
+let TOKEN = store.get('tdash_token'), G = store.get('tdash_grade') || '7', CLS = 'all', SORT = { k: 'name', up: true }, DATA = {}, UPD = {};
+
+// ---------- login
+$('#lform').onsubmit = async e => {
+  e.preventDefault(); $('#lerr').textContent = ''; $('#lbtn').disabled = true; $('#lbtn').textContent = 'Signing in…';
+  try {
+    let tok; try { tok = await rpc('rev_teacher_login', { p_user: $('#u').value, p_pass: $('#p').value }); } catch (e) { throw typeof e === 'number' ? 'The server could not sign you in. Try again.' : 'No internet connection.'; }
+    if (!tok) throw 'Wrong username or password.';
+    TOKEN = tok; store.set('tdash_token', TOKEN, $('#rem').checked); $('#p').value = '';
+    start();
+  } catch (x) { $('#lerr').textContent = typeof x === 'string' ? x : 'No internet connection.'; }
+  finally { $('#lbtn').disabled = false; $('#lbtn').textContent = 'Sign in'; }
+};
+$('#logout').onclick = () => { store.del('tdash_token'); TOKEN = null; DATA = {}; $('#app').classList.add('hide'); $('#login').classList.remove('hide'); };
+const start = () => { $('#login').classList.add('hide'); $('#app').classList.remove('hide'); setGrade(G); };
+
+// ---------- data
+const load = async (g, force) => {
+  if (DATA[g] && !force) return DATA[g];
+  let j; try { j = await rpc('rev_teacher_data', { p_token: TOKEN, p_grade: +g }); } catch (e) { if (e >= 400 && e < 500) { $('#logout').click(); $('#lerr').textContent = 'Please sign in again.'; } throw 0; }
+  j.students = j.students.map(s => { const per = {}, wrong = {}; let answered = 0, correct = 0, fix = 0; for (const [id, c] of Object.entries(s.r || {})) { const li = +id.split('.')[1]; answered++; if (c === 1) { correct++; per[li] = (per[li] || 0) + 1; } if (c === 0) { fix++; wrong[li] = (wrong[li] || 0) + 1; } } return { ...s, answered, correct, fix, per, wrong }; });
+  DATA[g] = j; UPD[g] = new Date(); return DATA[g];
+};
+const TOT = g => LESSONS[g].reduce((a, l) => a + l.n, 0);
+const enrich = (s, g) => {
+  const L = LESSONS[g];
+  const lp = L.map((l, i) => Math.round(100 * (s.per[i] || 0) / l.n));
+  const mk = Object.entries(s.mocks || {}).filter(([, v]) => v && v.tries);
+  return { ...s, lp, mastery: Math.round(100 * s.correct / TOT(g)), mastered: lp.filter(p => p >= 100).length, acc: s.answered ? Math.round(100 * s.correct / s.answered) : null, mTaken: mk.length, mBest: mk.length ? Math.max(...mk.map(([, v]) => v.best || 0)) : null, mTries: mk.reduce((a, [, v]) => a + (v.tries || 0), 0), gPlays: Object.values(s.games || {}).reduce((a, v) => a + (v.plays || 0), 0) };
+};
+const ago = t => { if (!t) return '–'; const m = Math.round((Date.now() - t) / 6e4); if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; const h = Math.round(m / 60); if (h < 24) return h + ' h ago'; const d = Math.round(h / 24); return d === 1 ? 'yesterday' : d + ' days ago'; };
+const when = t => t ? new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '–';
+const recency = t => !t ? 't-off' : Date.now() - t < 3 * 864e5 ? 't-on' : Date.now() - t < 10 * 864e5 ? 't-mid' : 't-off';
+const toks = s => String(s).toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\b(al|bin|ibn|abu)\s+/g, '$1').split(/\s+/).filter(w => w.length > 1);
+const matches = (typed, roster) => { const a = toks(typed), b = toks(roster); if (!a.length || a[0] !== b[0]) return false; return a.length === 1 || a.slice(1).some(w => b.slice(1).includes(w)); };
+
+// ---------- render
+const setGrade = async g => {
+  G = g; store.set('tdash_grade', g, true); CLS = 'all';
+  $$('#gseg button').forEach(b => b.classList.toggle('on', b.dataset.g === g));
+  $('#tbody').innerHTML = `<tr><td colspan="12" class="empty">Loading…</td></tr>`;
+  try { await load(g); render(); } catch (e) { if (TOKEN) $('#tbody').innerHTML = `<tr><td colspan="12" class="empty">Could not load the data. Check the internet and press Refresh.</td></tr>`; }
+};
+$$('#gseg button').forEach(b => b.onclick = () => setGrade(b.dataset.g));
+$('#refresh').onclick = async () => { $('#refresh').textContent = '…'; try { await load(G, true); render(); } catch (e) {} $('#refresh').textContent = 'Refresh'; };
+$('#q').oninput = () => render();
+
+const COLS = [['name', 'Student'], ['cls', 'Class'], ['code', 'Save code'], ['logins', 'Logins'], ['last', 'Last login'], ['mastery', 'Mastery'], ['mastered', 'Lessons mastered'], ['answered', 'Answered'], ['acc', 'Accuracy'], ['fix', 'Fix-It'], ['mTaken', 'Mock exams'], ['mBest', 'Best mock'], ['gPlays', 'Games played']];
+const rows = () => {
+  const d = DATA[G], q = $('#q').value.trim().toLowerCase();
+  let r = d.students.map(s => enrich(s, G)).filter(s => (CLS === 'all' || s.cls === CLS) && (!q || s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q)));
+  const k = SORT.k, dir = SORT.up ? 1 : -1;
+  r.sort((a, b) => { const x = a[k] ?? -1, y = b[k] ?? -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir || a.name.localeCompare(b.name); });
+  return r;
+};
+const render = () => {
+  const d = DATA[G], classes = Object.keys(d.roster);
+  $('#cchips').innerHTML = ['all', ...classes].map(c => `<button class="chip ${CLS === c ? 'on' : ''}" data-c="${c}">${c === 'all' ? 'All classes' : c}</button>`).join('');
+  $$('#cchips .chip').forEach(b => b.onclick = () => { CLS = b.dataset.c; render(); });
+  $('#upd').textContent = 'Updated ' + (UPD[G] ? UPD[G].toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '');
+  const r = rows(), all = d.students.map(s => enrich(s, G)).filter(s => CLS === 'all' || s.cls === CLS);
+  const rosterN = (CLS === 'all' ? classes : [CLS]).reduce((a, c) => a + (d.roster[c] || []).length, 0);
+  const wk = all.filter(s => s.last && Date.now() - s.last < 7 * 864e5).length;
+  const avg = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
+  const mocks = all.filter(s => s.mBest !== null);
+  $('#kpis').innerHTML = [[`${all.length}${rosterN ? ' / ' + rosterN : ''}`, 'students joined'], [wk, 'logged in this week'], [all.reduce((a, s) => a + s.logins, 0), 'total logins'], [avg(all.map(s => s.mastery)) ?? '–', 'average mastery %'], [mocks.reduce((a, s) => a + s.mTries, 0), 'mock exams taken'], [mocks.length ? avg(mocks.map(s => s.mBest)) + '%' : '–', 'average best mock']].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('#thead').innerHTML = COLS.map(([k, t]) => `<th data-k="${k}" class="${SORT.k === k ? 's' + (SORT.up ? ' up' : '') : ''}">${t}</th>`).join('');
+  $$('#thead th').forEach(th => th.onclick = () => { SORT = { k: th.dataset.k, up: SORT.k === th.dataset.k ? !SORT.up : ['name', 'cls', 'code'].includes(th.dataset.k) }; render(); });
+  $('#tbody').innerHTML = r.length ? r.map(s => `<tr data-code="${esc(s.code)}">
+    <td class="nm">${esc(s.name)}</td><td>${esc(s.cls)}</td><td class="code">${esc(s.code)}</td><td>${s.logins}</td>
+    <td><span class="tag ${recency(s.last)}" title="${when(s.last)}">${ago(s.last)}</span></td>
+    <td><div class="pb"><i><s style="width:${s.mastery}%"></s></i>${s.mastery}%</div></td>
+    <td>${s.mastered} / ${LESSONS[G].length}</td><td>${s.answered}</td><td>${s.acc === null ? '–' : s.acc + '%'}</td><td>${s.fix}</td>
+    <td>${s.mTaken} / 10</td><td>${s.mBest === null ? '–' : s.mBest + '%'}</td><td>${s.gPlays}</td></tr>`).join('') : `<tr><td colspan="13" class="empty">No students yet.</td></tr>`;
+  $$('#tbody tr[data-code]').forEach(tr => tr.onclick = () => detail(tr.dataset.code));
+  // lesson bars
+  $('#lbars').innerHTML = LESSONS[G].map((l, i) => { const v = avg(all.map(s => s.lp[i])); return `<div class="t">${esc(l.t)}</div><div class="tr"><s style="width:${v || 0}%"></s></div><div class="v">${v === null ? '–' : v + '%'}</div>`; }).join('');
+  // not joined
+  $('#miss').innerHTML = (CLS === 'all' ? classes : [CLS]).map(c => { const joined = d.students.filter(s => s.cls === c); const m = (d.roster[c] || []).filter(n => !joined.some(s => matches(s.name, n))); return `<div><h3>${c} · ${m.length} not joined</h3><ul style="margin:0;padding-left:18px">${m.map(n => `<li>${esc(n)}</li>`).join('') || '<li>Everyone has joined.</li>'}</ul></div>`; }).join('');
+};
+
+// ---------- detail
+const detail = code => {
+  const s = enrich(DATA[G].students.find(x => x.code === code), G);
+  $('#dname').textContent = `${s.name} · ${s.cls}`;
+  $('#dbody').innerHTML = `<div class="facts">
+    <div><b>${s.code}</b><span>Save code</span></div><div><b>${s.logins}</b><span>Logins</span></div>
+    <div><b>${when(s.first)}</b><span>First joined</span></div><div><b>${when(s.last)}</b><span>Last login</span></div>
+    <div><b>${when(s.active)}</b><span>Last activity</span></div><div><b>${s.mastery}%</b><span>Mastery</span></div>
+    <div><b>${s.answered}</b><span>Questions answered</span></div><div><b>${s.fix}</b><span>In Fix-It list</span></div></div>
+    <h3>Mock exams</h3><div class="mg">${Array.from({ length: 10 }, (_, i) => { const m = s.mocks[i + 1]; return m && m.tries ? `<div><span>Model ${i + 1}</span><b>${m.best}%</b>best · last ${m.last ?? m.best}%<br>${m.tries} ${m.tries === 1 ? 'try' : 'tries'}</div>` : `<div class="no"><span>Model ${i + 1}</span><b>–</b>not taken</div>`; }).join('')}</div>
+    <h3>Games</h3><div class="mg" style="grid-template-columns:repeat(3,1fr)">${[['race', 'Speed Race'], ['match', 'Match Up'], ['scramble', 'Word Scramble']].map(([k, n]) => { const g = (s.games || {})[k]; return g && g.plays ? `<div><span>${n}</span><b>${g.best}</b>best score<br>played ${g.plays}×</div>` : `<div class="no"><span>${n}</span><b>–</b>not played</div>`; }).join('')}</div>
+    <h3>Lessons</h3><div class="lbars">${LESSONS[G].map((l, i) => `<div class="t">${esc(l.t)}${s.wrong[i] ? ` <span class="tag t-off">${s.wrong[i]} to fix</span>` : ''}</div><div class="tr"><s style="width:${s.lp[i]}%"></s></div><div class="v">${s.lp[i]}%</div>`).join('')}</div>
+    <div style="margin-top:22px;display:flex;justify-content:flex-end"><button class="btn red" id="ddel">Delete this student's record</button></div>`;
+  $('#ddel').onclick = async () => {
+    if (!confirm(`Delete all saved progress for ${s.name} (${s.code})? The student will lose his progress and his save code will stop working. This cannot be undone.`)) return;
+    let ok = false; try { ok = await rpc('rev_teacher_delete', { p_token: TOKEN, p_grade: +G, p_code: s.code }); } catch (e) {}
+    if (ok) { DATA[G].students = DATA[G].students.filter(x => x.code !== s.code); $('#dlg').close(); render(); } else alert('Could not delete. Try again.');
+  };
+  $('#dlg').showModal();
+};
+$('#dclose').onclick = () => $('#dlg').close();
+
+// ---------- CSV
+$('#csv').onclick = () => {
+  const head = ['Student', 'Class', 'Save code', 'Logins', 'First joined', 'Last login', 'Mastery %', 'Lessons mastered', 'Answered', 'Accuracy %', 'Fix-It', 'Mock exams taken', 'Best mock %', 'Games played', ...Array.from({ length: 10 }, (_, i) => 'Model ' + (i + 1) + ' best %'), ...LESSONS[G].map(l => l.t + ' %')];
+  const lines = rows().map(s => [s.name, s.cls, s.code, s.logins, when(s.first), when(s.last), s.mastery, s.mastered, s.answered, s.acc ?? '', s.fix, s.mTaken, s.mBest ?? '', s.gPlays, ...Array.from({ length: 10 }, (_, i) => s.mocks[i + 1]?.best ?? ''), ...s.lp]);
+  const csv = '\ufeff' + [head, ...lines].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `Grade${G}-${CLS === 'all' ? 'all' : CLS}-revision-progress.csv`; a.click();
+};
+
+if (TOKEN) start();
+</script>
+</body>
+</html>
